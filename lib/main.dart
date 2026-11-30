@@ -10,8 +10,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
+      title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
@@ -27,86 +27,161 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar( // ส่วนหัวหน้าแอป
-        title: const Text('bellingham'), // หัวข้อ
-        leading: const Icon(Icons.home), // ซ้าย
-        actions: const [ // ขวา
-          Icon(Icons.notification_add),
-          Icon(Icons.menu),
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: const Text(
+          'xerxo7isl',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.black87,
+          ),
+        ),
+        centerTitle: false,
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.menu, color: Colors.black87),
+          ),
         ],
       ),
-      body: SingleChildScrollView( // ครอบ SingleChildScrollView ป้องกันหน้าจอล้น
-        child: Column(
-          children: [
-            const Text("Hello"),
-            const Text("Hello"),
-            Text(
-              "Hello",
-              style: TextStyle( // ตกแต่งข้อความ
-                color: Colors.pink, // สีอักษร
-                backgroundColor: Colors.yellow[300], // สีพื้นหลัง
-                fontSize: 40, // ขนาด
-                fontWeight: FontWeight.w900, // ความหนาเส้นอักษร
-              ),
-            ),
-            const Row(
-              children: [
-                Icon(
-                  Icons.sunny,
-                  color: Colors.deepOrange, // สีไอคอน
-                  size: 60, // ขนาด
-                ),
-                Icon(Icons.monetization_on, size: 40),
-                Icon(Icons.cloud, size: 40),
-              ],
-            ),
-            Row(
-              children: [
-                Image.asset( // ภาพจากไฟล์ในโปรเจกต์
-                  "assets/Doraemon.png",
-                  width: 150, // กว้าง
-                  height: 150, // สูง
-                  fit: BoxFit.cover, // ภาพเต็มกรอบ
-                ),
-                ClipOval( // ทำให้ภาพเป็นวงกลม
-                  child: Image.network( // ภาพจากลิงก์
-                    "https://discovery.sndimg.com/content/dam/images/discovery/fullset/2022/1/31/GettyImages-467491721.jpg.rend.hgtvcom.1280.1280.suffix/1643651771303.jpeg",
-                    width: 150,
-                    height: 150,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                ElevatedButton( // ปุ่มทึบ
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepOrange, // สีพื้นหลัง
-                    foregroundColor: Colors.white, // สีข้อความ, ไอคอน
-                  ),
-                  child: const Text("ปุ่ม 1"),
-                ),
-                const SizedBox( // เว้นช่องว่าง
-                  width: 20, // เว้นแนวนอน
-                  height: 100, // เว้นแนวตั้ง
-                ),
-                Expanded( // ขยาย
-                  child: OutlinedButton( // ปุ่มมีเส้นขอบ
-                    onPressed: () {},
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: Colors.lightBlueAccent[50],
-                      foregroundColor: Colors.blueAccent,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(2.5),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.blueAccent, width: 2),
                     ),
-                    child: const Text("ปุ่ม 2"),
+                    child: const CircleAvatar(
+                      radius: 40,
+                      backgroundImage: AssetImage('assets/Profile.jpeg'),
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _buildStatColumn('24', 'โพสต์'),
+                        _buildStatColumn('9999', 'ผู้ติดตาม'),
+                        _buildStatColumn('500', 'กำลังติดตาม'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Treenet Saraithong',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Information Technology',
+                style: TextStyle(color: Colors.black54, fontSize: 14),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () {},
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text(
+                        'ติดตาม',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {},
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.black87,
+                        side: const BorderSide(color: Colors.grey),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text(
+                        'ข้อความ',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Icon(Icons.grid_on, size: 28, color: Colors.blue),
+                  Icon(Icons.person_pin_outlined, size: 28, color: Colors.grey),
+                ],
+              ),
+              const Divider(height: 24),
+              GridView.count(
+                crossAxisCount: 3,
+                crossAxisSpacing: 4,
+                mainAxisSpacing: 4,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.asset(
+                      'assets/one.jpeg',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.asset(
+                      'assets/two.jpeg',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.asset(
+                      'assets/Doraemon.png',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _buildStatColumn(String count, String label) {
+    return Column(
+      children: [
+        Text(
+          count,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 12, color: Colors.grey),
+        ),
+      ],
     );
   }
 }
